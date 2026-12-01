@@ -743,3 +743,13 @@ int rename_exchange(char *file1, char *file2)
   return ENOSYS;
 #endif
 }
+
+#ifdef __YasOS__
+void vsyslog(int priority, const char *format, va_list ap)
+{
+  char buf[1024];
+
+  vsnprintf(buf, sizeof(buf), format, ap);
+  syslog(priority, "%s", buf);
+}
+#endif
