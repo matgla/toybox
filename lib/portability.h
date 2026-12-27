@@ -400,3 +400,9 @@ int timer_settime_wrap(timer_t t, int flags, struct itimerspec *val,
   struct itimerspec *old);
 #define timer_settime(...) timer_settime_wrap(__VA_ARGS__)
 #endif
+
+#ifdef __YasOS__
+// YasOS's libc keeps <syslog.h> to POSIX, which has no vsyslog().
+#include <stdarg.h>
+void vsyslog(int priority, const char *format, va_list ap);
+#endif
